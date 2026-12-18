@@ -1,0 +1,6 @@
+{
+  "name": "Дамка — Легкі 2D/3D Шашки",
+  "description": "Надлегкі 2D та 3D шашки з оцінюванням ходів, стрілками, премувами, аналізом рушія та онлайн-лобі.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

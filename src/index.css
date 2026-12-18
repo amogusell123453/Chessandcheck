@@ -1,0 +1,184 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg-canvas: #302e2b;
+  --bg-surface: #262421;
+  --bg-elevated: #36332f;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --text-primary: #f2f0ec;
+  --text-secondary: #bab7b1;
+  --text-muted: #8b8882;
+  --accent-green: #81b64c;
+  --accent-green-hover: #95c662;
+  --accent-red: #eb6150;
+  --accent-amber: #f5a623;
+  --accent-blue: #52b0dc;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Lightweight hardware-accelerated 3D board & discs (zero WebGL overhead) */
+.board-stage-3d {
+  perspective: 1150px;
+  perspective-origin: 50% 42%;
+}
+
+.board-plane {
+  transform-style: preserve-3d;
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.board-plane-2d {
+  transform: rotateX(0deg) translateZ(0px);
+}
+
+.board-plane-3d {
+  box-shadow:
+    0 24px 48px rgba(0, 0, 0, 0.55),
+    0 8px 18px rgba(0, 0, 0, 0.45);
+}
+
+/* Subtle wooden/slate frame rim visible in 3D mode */
+.board-frame-3d {
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.board-lip-bottom {
+  position: absolute;
+  left: -8px;
+  right: -8px;
+  bottom: -14px;
+  height: 14px;
+  background: linear-gradient(180deg, #4b3d30 0%, #2b221a 100%);
+  transform-origin: top center;
+  transform: rotateX(-90deg);
+  border-radius: 0 0 6px 6px;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+}
+
+.board-lip-side {
+  position: absolute;
+  top: -8px;
+  bottom: -8px;
+  width: 12px;
+  background: linear-gradient(90deg, #3c3026 0%, #231b15 100%);
+  pointer-events: none;
+}
+
+/* Checker disc 2D & ultra-light CSS 3D elevation */
+.checker-disc {
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 150ms ease;
+  will-change: transform;
+}
+
+.checker-disc-3d {
+  transform: translateY(-3px) translateZ(6px);
+}
+
+.checker-disc-3d.checker-king-3d {
+  transform: translateY(-5px) translateZ(10px);
+}
+
+.checker-disc-selected {
+  transform: translateY(-5px) scale(1.06);
+}
+
+.checker-disc-3d.checker-disc-selected {
+  transform: translateY(-10px) translateZ(16px) scale(1.06);
+}
+
+/* Subtle custom scrollbars for move history & lobby */
+.slim-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.slim-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.slim-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+
+.slim-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .board-plane,
+  .checker-disc {
+    transition: none !important;
+  }
+}
+
+.font-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes badge-pop {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-badge-pop {
+  animation: badge-pop 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes piece-capture-fade {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+
+.animate-capture-fade {
+  animation: piece-capture-fade 190ms ease-out forwards;
+}
+
+/* Clean focus rings for accessibility */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid #81b64c;
+  outline-offset: 2px;
+}
